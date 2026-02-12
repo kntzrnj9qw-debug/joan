@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BMW - Potencia que se Siente</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0f0f0f;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+header {
+    background: linear-gradient(to right, #000000, #1c1c1c);
+    padding: 80px 20px;
+    text-align: center;
+    animation: fadeDown 1.5s ease;
+}
+
+header h1 {
+    font-size: 3rem;
+    margin: 0;
+    color: #00aaff;
+}
+
+header p {
+    font-size: 1.2rem;
+    opacity: 0.8;
+}
+
+nav {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: #00aaff;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+section {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 40px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: #00aaff;
+}
+
+img {
+    width: 100%;
+    border-radius: 15px;
+    margin: 20px 0;
+    transition: transform 0.4s ease;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+/* Botón de venta */
+.btn {
+    display: inline-block;
+    background: #00aaff;
+    color: black;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.4s;
+}
+
+.btn:hover {
+    background: white;
+    transform: scale(1.1);
+}
+
+.cta {
+    text-align: center;
+    background: linear-gradient(to right, #002244, #004488);
+    padding: 60px 20px;
+    border-radius: 20px;
+}
+
+/* Animaciones */
+@keyframes fadeDown {
+    from {opacity:0; transform: translateY(-50px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: black;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>BMW</h1>
+    <p>¿Listo para sentir la potencia alemana?</p>
+    <br>
+    <a href="#venta" class="btn">Descubrir Ahora</a>
+</header>
+
+<nav>
+    <a href="#historia">Historia</a>
+    <a href="#modelos">Modelos</a>
+    <a href="#venta">Comprar</a>
+</nav>
+
+<section id="historia">
+    <h2>Historia</h2>
+    <p>
+        Fundada en 1916, BMW se ha convertido en símbolo mundial de lujo,
+        innovación y deportividad. Cada vehículo combina ingeniería alemana
+        con diseño elegante y rendimiento superior.
+    </p>
+    <img src="images/bmw-historia.jpg" alt="BMW clásico">
+</section>
+
+<section id="modelos">
+    <h2>Modelos Destacados</h2>
+    <p>
+        Desde el icónico BMW M3 hasta el revolucionario BMW i8,
+        cada modelo ofrece una experiencia única al volante.
+    </p>
+    <img src="images/coche.jfif" alt="BMW deportivo">
+</section>
+
+<section id="venta" class="cta">
+    <h2>Conduce el Futuro Hoy</h2>
+    <p>
+        Financiación exclusiva • Entrega inmediata • Garantía Premium BMW
+    </p>
+    <br>
+    <a href="#" class="btn">Solicitar Prueba de Conducción</a>
+</section>
+
+<footer>
+    © 2026 BMW Experience - Potencia sin límites
+</footer>
+
+<script>
+// Animación al hacer scroll
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+    sections.forEach(sec => {
+        const position = sec.getBoundingClientRect().top;
+        const screenPosition = window.innerHeight / 1.2;
+
+        if(position < screenPosition) {
+            sec.classList.add("visible");
+        }
+    });
+});
+</script>
+
+</body>
+</html>
